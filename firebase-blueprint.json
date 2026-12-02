@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, role, membership tier, and account status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "membership": { "type": "string", "enum": ["free", "premium"] },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "subscriptionExpiry": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "membership", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "Movie": {
+      "title": "Movie",
+      "description": "Movie catalog metadata document (contains no protected stream secrets).",
+      "type": "object",
+      "properties": {
+        "movieId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "posterUrl": { "type": "string", "maxLength": 1000 },
+        "backdropUrl": { "type": "string", "maxLength": 1000 },
+        "trailerUrl": { "type": "string", "maxLength": 1000 },
+        "releaseDate": { "type": "string", "maxLength": 32 },
+        "genres": { "type": "array", "description": "Up to 10 genre labels" },
+        "duration": { "type": "number" },
+        "rating": { "type": "number" },
+        "membershipRequired": { "type": "string", "enum": ["free", "premium"] },
+        "featured": { "type": "boolean" },
+        "sectionTag": { "type": "string", "enum": ["trending", "popular", "latest", "catalog"] },
+        "sourceIds": { "type": "array", "description": "Opaque streaming source IDs (no URLs)" },
+        "metadataProvider": { "type": "string", "maxLength": 64 },
+        "metadataProviderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["movieId", "title", "description", "posterUrl", "releaseDate", "genres", "duration", "rating", "membershipRequired", "featured", "createdAt", "updatedAt"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "TV series catalog metadata document.",
+      "type": "object",
+      "properties": {
+        "seriesId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 4000 },
+        "posterUrl": { "type": "string", "maxLength": 1000 },
+        "backdropUrl": { "type": "string", "maxLength": 1000 },
+        "releaseDate": { "type": "string", "maxLength": 32 },
+        "genres": { "type": "array", "description": "Up to 10 genre labels" },
+        "rating": { "type": "number" },
+        "seasonsCount": { "type": "number" },
+        "membershipRequired": { "type": "string", "enum": ["free", "premium"] },
+        "featured": { "type": "boolean" },
+        "metadataProvider": { "type": "string", "maxLength": 64 },
+        "metadataProviderId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seriesId", "title", "description", "posterUrl", "releaseDate", "genres", "rating", "seasonsCount", "membershipRequired", "featured", "createdAt", "updatedAt"]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Episode metadata document linked to a parent series.",
+      "type": "object",
+      "properties": {
+        "episodeId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seriesId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "seasonNumber": { "type": "number" },
+        "episodeNumber": { "type": "number" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 3000 },
+        "duration": { "type": "number" },
+        "thumbnailUrl": { "type": "string", "maxLength": 1000 },
+        "membershipRequired": { "type": "string", "enum": ["free", "premium"] },
+        "sourceIds": { "type": "array", "description": "Opaque streaming source IDs (no URLs)" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["episodeId", "seriesId", "seasonNumber", "episodeNumber", "title", "duration", "membershipRequired", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Catalog genre or editorial category.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "name", "slug", "displayOrder", "createdAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "Server/Admin-managed user membership subscription ledger.",
+      "type": "object",
+      "properties": {
+        "subscriptionId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "status": { "type": "string", "enum": ["active", "expired", "cancelled"] },
+        "startedAt": { "type": "string", "maxLength": 64 },
+        "expiresAt": { "type": "string", "maxLength": 64 },
+        "grantedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subscriptionId", "uid", "plan", "status", "startedAt", "expiresAt", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "WatchHistoryEntry": {
+      "title": "WatchHistoryEntry",
+      "description": "User playback progress and continue watching entry.",
+      "type": "object",
+      "properties": {
+        "entryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "episode"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "posterUrl": { "type": "string", "maxLength": 1000 },
+        "progressSeconds": { "type": "number" },
+        "durationSeconds": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["entryId", "uid", "contentId", "contentType", "title", "progressSeconds", "durationSeconds", "completed", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "User My List or Favourite movie/series bookmark.",
+      "type": "object",
+      "properties": {
+        "favId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "series"] },
+        "listType": { "type": "string", "enum": ["mylist", "favorite"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "posterUrl": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["favId", "uid", "contentId", "contentType", "listType", "title", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Platform or user-targeted notification.",
+      "type": "object",
+      "properties": {
+        "notifId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["release", "membership", "system"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["notifId", "targetUid", "title", "message", "category", "read", "createdAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Homepage editorial configuration or RapidAPI endpoint path templates (never stores secrets).",
+      "type": "object",
+      "properties": {
+        "settingId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "announcementBanner": { "type": "string", "maxLength": 300 },
+        "showAnnouncement": { "type": "boolean" },
+        "rapidApiHost": { "type": "string", "maxLength": 253 },
+        "rapidApiSearchPath": { "type": "string", "maxLength": 200 },
+        "rapidApiDetailsPath": { "type": "string", "maxLength": 200 },
+        "rapidApiSeriesPath": { "type": "string", "maxLength": 200 },
+        "rapidApiEpisodesPath": { "type": "string", "maxLength": 200 },
+        "rapidApiSourcesPath": { "type": "string", "maxLength": 200 },
+        "searchQueryParam": { "type": "string", "maxLength": 64 },
+        "searchHttpMethod": { "type": "string", "enum": ["GET", "POST"] },
+        "searchBodyTemplate": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["settingId", "updatedAt"]
+    },
+    "StreamingSource": {
+      "title": "StreamingSource",
+      "description": "Authorized video playback source protected by membership tier.",
+      "type": "object",
+      "properties": {
+        "sourceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "movieId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "contentType": { "type": "string", "enum": ["movie", "episode"] },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "playbackType": { "type": "string", "enum": ["hls", "mp4", "embed", "external", "metadata_only"] },
+        "sourceUrl": { "type": "string", "maxLength": 2000 },
+        "subtitleUrl": { "type": "string", "maxLength": 2000 },
+        "quality": { "type": "string", "maxLength": 32 },
+        "availability": { "type": "string", "enum": ["available", "restricted", "unavailable"] },
+        "membershipRequired": { "type": "string", "enum": ["free", "premium"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sourceId", "movieId", "contentType", "provider", "playbackType", "sourceUrl", "availability", "membershipRequired", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role directory."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles with PII isolation."
+    },
+    "/movies/{movieId}": {
+      "schema": { "$ref": "#/entities/Movie" },
+      "description": "Movie catalog metadata."
+    },
+    "/series/{seriesId}": {
+      "schema": { "$ref": "#/entities/Series" },
+      "description": "TV series catalog metadata."
+    },
+    "/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "TV episodes linked to parent series."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Genre and editorial categories."
+    },
+    "/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User membership subscription records."
+    },
+    "/watchHistory/{entryId}": {
+      "schema": { "$ref": "#/entities/WatchHistoryEntry" },
+      "description": "Per-user watch progress and continue watching."
+    },
+    "/favorites/{favId}": {
+      "schema": { "$ref": "#/entities/FavoriteItem" },
+      "description": "Per-user My List and Favourite bookmarks."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User and broadcast notifications."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Homepage editorial settings and RapidAPI endpoint path mappings."
+    },
+    "/streamingSources/{sourceId}": {
+      "schema": { "$ref": "#/entities/StreamingSource" },
+      "description": "Authorized streaming sources gated by user membership."
+    }
+  }
+}
